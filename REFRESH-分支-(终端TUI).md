@@ -1,11 +1,98 @@
+## 安装与使用：
+
+### 环境要求：
+
+- **Git** 用于克隆仓库
+- **Python** 3.11 或更高版本
+- **uv** 包管理器（可选）
+
+
+### 使用脚本快速启动
+运行项目`script`目录下的`start_tui.sh`（Linux/macOS）或`start_tui.bat`（Windows）脚本
+> 首次启动时，在配置好环境后需要重新启动脚本
+
+### 手动安装
+在安装之前，先克隆仓库：
+```bash
+# 克隆仓库
+git clone https://github.com/oplivilqo/manosaba_text_box.git
+cd manosaba_text_box
+# 切换到 TUI 分支
+git switch refresh
+```
+
+#### 方案一：使用 uv 安装（推荐）
+
+1. 安装 uv
+
+如果还没有安装 uv，请先安装：
+```bash
+curl -LsSf https://astral. sh/uv/install.sh | sh
+```
+
+或访问 [uv 官网](https://github.com/astral-sh/uv) 查看其他安装方式。
+
+2. 创建虚拟环境并安装依赖
+
+```bash
+# 创建虚拟环境
+uv venv
+
+# 激活虚拟环境
+# 根据你的系统在下面两条命令二选一
+source . venv/bin/activate  # Linux/macOS
+. venv\Scripts\activate  # Windows
+
+# 安装依赖
+uv sync
+```
+
+### 方案二：使用 pip 安装（兼容性）
+
+1. 创建虚拟环境
+
+```bash
+# 创建虚拟环境
+python -m venv .venv
+
+# 激活虚拟环境
+# 根据你的系统在下面两条命令二选一
+source . venv/bin/activate  # Linux/macOS
+. venv\Scripts\activate  # Windows
+```
+
+2. 安装依赖
+
+```bash
+pip install -r requirements.txt
+```
+
+#### 启动程序
+
+安装完依赖后，在项目的 `src` 目录选择以下方式之一启动程序：
+
+**TUI 界面版**
+
+```bash
+uv run python tui.py  # uv环境
+python tui.py  # python 虚拟环境
+```
+
+**命令行版**
+
+```bash
+uv run python main.py  # uv环境
+python main. py  # python 虚拟环境
+```
+
 ## 自定义角色
 ### 添加自定义角色
 #### 第1步
-在`<根目录>/assets/chara/`文件夹中创建一个以角色名命名的文件夹，
+在 `<根目录>/assets/chara/` 文件夹中创建一个以角色名命名的文件夹，
 
-如`warden`，然后将角色的所有表情图片放置于该文件夹中。
+如 `warden` ，然后将角色的所有表情图片放置于该文件夹中。
 
-> refresh分支下，文件名即为显示的表情名，同时支持jpg和png格式。
+> `refresh` 分支下，文件名即为显示的表情名，同时支持jpg和png格式。
 
 ```yaml
 manosaba_text_box:
@@ -134,5 +221,22 @@ win32:
 darwin:
   - QQ
   - WeChat
-
 ```
+
+## 常见问题 FAQ
+
+**Q: 我应该选择 uv 还是 pip？**
+
+A: 推荐使用 uv，因为：
+- 安装速度快 10 倍
+- 依赖解析更准确
+- 内存占用更低
+- 但如果你已经熟悉 pip，两者都可以用
+
+**Q: 按快捷键没有反应？**
+
+A: 请确保目标窗口在白名单中（在 TUI 界面中配置）
+
+**Q: macOS 上无法运行？**
+
+A: 请检查 `设置 > 隐私和安全 > 辅助功能 / 输入监控` 启用 `Python.app`
