@@ -1,13 +1,14 @@
 ## 使用方法
 1. 从Release下载运行：
-    1. 下载最新Release版本
+    1. 下载**本分支**最新Release版本
     2. 解压到任意文件夹
     3. 运行exe文件
 
 2. 从源码运行：
     1. 下载项目代码
       ```bash
-      git clone https://github.com/YangQwQ/Text_box-of-mahoushoujo_no_majosaiban-GUI.git
+      git clone https://github.com/oplivilqo/manosaba_text_box.git
+      git switch gui # 切换到本分支
       ```
     2. 安装依赖：
       ```bash
