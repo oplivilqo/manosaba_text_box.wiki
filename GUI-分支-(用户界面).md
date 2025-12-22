@@ -26,8 +26,7 @@
    - 生成图片 - 按下 `Ctrl+E` 键自动生成并发送
 
 4. 字体字号及颜色说明：
-   - 字体文件放置在`<根目录>/assets/fonts`文件夹中，然后打开设置即可修改
-   - 字体大小和颜色可以在设置中修改
+   - 字体文件放置在`<根目录>/assets/fonts`文件夹中，然后打开样式编辑页面即可修改
    - 关于强调字体颜色，如下图所示：
    <img width="800" alt="43ba3c2e-e3cd-420f-8672-b6b16a1b74a8" src="https://github.com/user-attachments/assets/159eedfb-2659-4dc0-ad96-53778dffe2bd" />
 
@@ -53,6 +52,14 @@
    - 运行`ollama run hf.co/OmniDimen/OmniDimen-4B-Emotion-GGUF-q4_K_M:Q4_K_M`然后等待模型下载完毕，这个模型在情感分析方面效率较高，推荐使用（分析时间大概500ms）
    - 模型下载完毕后，在cmd执行`ollama serve`，程序有开着似乎也行
    - 在设置内选择使用ollama，模型名称填写为`hf.co/OmniDimen/OmniDimen-4B-Emotion-GGUF-q4_K_M:Q4_K_M`，然后点击测试链接，或在主界面点击情感匹配并等待连接即可
+
+7. 自定义图片样式：
+   - 在样式编辑页面中选择一个配置文件然后开始编辑即可
+   - 如果需要新建新的配置，需要在`styles.yml`中新建，可以复制一段现有的配置然后再在程序里编辑
+
+8. 预加载设置说明：
+    - 开启预加载能提升合成预览图的速度，但是会增加程序的内存占用，对于图片合成速度没有过高追求的话可以关闭
+    - 关闭预加载只会让图片不会提前缓存，所以不需要随机表情或背景的话可以关闭对应的预加载设置，相应的图片在使用过一次后就能被正常缓存了
 
 ## 自定义角色相关
 ### 添加自定义角色
@@ -102,19 +109,15 @@ ema:                  # 填写角色名（与你的文件夹名相同）
 ```yaml
 warden:
   - text: 典 # 文字内容
-    position: [ 759, 63 ]  # 绝对坐标
     font_color: [ 195, 209, 231 ]  # 颜色RGB值
     font_size: 196  # 文字大小
   - text: 狱 # 下面以此类推
-    position: [ 948, 175 ]
     font_color: [ 255, 255, 255 ]
     font_size: 92
   - text: 长
-    position: [ 1053, 117 ]
     font_color: [ 255, 255, 255 ]
     font_size: 147
   - text: ""
-    position: [ 0, 0 ]
     font_color: [ 255, 255, 255 ]
     font_size: 1
 ```
